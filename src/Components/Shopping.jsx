@@ -75,7 +75,7 @@ function Shopping({ products, setProducts }) {
         )
       );
     });
-    emptyCart(); // Empty the cart after updating stock
+    emptyCart();
   }, [cart, emptyCart, setProducts]);
 
   return (
@@ -83,7 +83,7 @@ function Shopping({ products, setProducts }) {
       <div className="products-section">
         <h1>
           <ShoppingCartIcon style={{ marginRight: "10px" }} />
-          Simple E-Commerce
+          E-Commerce App
         </h1>
 
         <div className="filters">

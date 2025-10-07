@@ -19,7 +19,6 @@ function AddItemPage({ products, setProducts }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Trim and validate inputs
     const name = form.name.trim();
     const category = form.category.trim();
     const price = parseFloat(form.price);
@@ -37,7 +36,6 @@ function AddItemPage({ products, setProducts }) {
       return;
     }
 
-    // Find existing product by name (case-insensitive)
     const existingIndex = products.findIndex(
       (p) => p.name.trim().toLowerCase() === name.toLowerCase()
     );
@@ -45,18 +43,16 @@ function AddItemPage({ products, setProducts }) {
     let updatedProducts;
 
     if (existingIndex !== -1) {
-      // Product exists: update stock and price
       const existingProduct = products[existingIndex];
       const updatedItem = {
         ...existingProduct,
-        price: price, // Update price
-        stock: existingProduct.stock + stock, // Add stock
+        price: price,
+        stock: existingProduct.stock + stock,
       };
 
       updatedProducts = [...products];
       updatedProducts[existingIndex] = updatedItem;
     } else {
-      // New product: create new entry
       const newItem = {
         id: products.length > 0 ? products[products.length - 1].id + 1 : 1,
         name,

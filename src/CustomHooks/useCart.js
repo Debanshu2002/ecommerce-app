@@ -36,7 +36,6 @@ const cartReducer = (state, action) => {
 };
 
 function useCart() {
-  // Load cart from localStorage initially
   const initializer = () => {
     const savedCart = localStorage.getItem("cart");
     return savedCart ? JSON.parse(savedCart) : initialState;
@@ -44,7 +43,6 @@ function useCart() {
 
   const [cart, dispatch] = useReducer(cartReducer, initialState, initializer);
 
-  // Persist cart to localStorage on every change
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cart));
   }, [cart]);
